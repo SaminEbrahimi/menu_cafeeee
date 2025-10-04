@@ -3,128 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr Coffee Menu</title>
+  <title>Dr.Coffee Menu</title>
   <style>
     body {
       margin: 0;
       font-family: 'Tahoma', sans-serif;
-      background-color: #2f2f2f; /* نوک مدادی */
-      color: #fff;
-      direction: rtl; /* منو سمت راست باشه */
+      background-color: #2f2f2f;
+      color: white;
+      text-align: center;
+      direction: rtl;
     }
-    .welcome {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
-    }
-    .welcome h1 {
-      font-family: "Times New Roman", serif;
-      font-size: 48px;
-      color: #fff;
-      text-shadow: 2px 2px 6px black;
-      background: rgba(0,0,0,0.6);
-      padding: 20px 40px;
-      border-radius: 15px;
-    }
-    .menu-container {
-      display: none;
+    header {
+      background-color: #1f1f1f;
       padding: 20px;
-      display: flex;
-      gap: 30px;
     }
-    .menu-titles {
-      width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
+    header h1 {
+      font-family: "Brush Script MT", cursive;
+      font-size: 36px;
+      margin: 0;
+      color: #d4af37;
     }
-    .menu-btn {
-      padding: 15px;
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #333;
+      padding: 10px 0;
+      gap: 20px;
+    }
+    nav button {
       background: #444;
       border: none;
-      border-radius: 10px;
+      padding: 10px 20px;
       font-size: 18px;
-      color: #fff;
+      color: white;
+      border-radius: 8px;
       cursor: pointer;
-      text-align: right;
       transition: 0.3s;
     }
-    .menu-btn:hover {
-      background: #8b4513;
+    nav button:hover {
+      background: #d4af37;
+      color: black;
     }
     .menu-section {
-      flex: 1;
-      background: #3a3a3a;
-      border-radius: 12px;
-      padding: 20px;
       display: none;
+      margin-top: 30px;
+      padding: 20px;
     }
     .menu-section h2 {
-      border-bottom: 2px solid #8b4513;
-      padding-bottom: 10px;
+      color: #d4af37;
+      margin-bottom: 20px;
+      font-size: 28px;
     }
-    .menu-section ul {
-      list-style: none;
-      padding: 0;
-      margin-top: 20px;
+    .menu-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
     }
-    .menu-section li {
-      font-size: 20px;
-      margin: 12px 0;
-      padding: 8px;
-      background: #4b4b4b;
+    .item-card {
+      background: #444;
+      border-radius: 12px;
+      width: 200px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .item-card:hover {
+      background: #d4af37;
+      color: black;
+    }
+    .item-card img {
+      width: 100%;
       border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .item-card h3 {
+      margin: 8px 0 5px;
+      font-size: 20px;
+    }
+    .item-card .price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffdd55;
+      margin-bottom: 8px;
+    }
+    .item-card p {
+      font-size: 14px;
+      color: #cccccc;
     }
   </style>
-  <script>
-    function enterMenu() {
-      document.querySelector('.welcome').style.display = 'none';
-      document.querySelector('.menu-container').style.display = 'flex';
-    }
-    function showMenu(type) {
-      document.querySelectorAll('.menu-section').forEach(sec => sec.style.display = 'none');
-      document.getElementById(type).style.display = 'block';
-    }
-  </script>
 </head>
 <body>
-  <!-- صفحه خوشامد -->
-  <div class="welcome" onclick="enterMenu()">
-    <h1>Welcome to Dr.Coffee ☕</h1>
-    <p style="color:white; font-size:20px;">برای ورود کلیک کنید</p>
-  </div>
+  <header>
+    <h1>Welcome to Dr.Coffee</h1>
+  </header>
 
-  <!-- منو -->
-  <div class="menu-container">
-    <!-- دکمه‌های سمت راست -->
-    <div class="menu-titles">
-      <button class="menu-btn" onclick="showMenu('hot')">بار گرم ☕</button>
-      <button class="menu-btn" onclick="showMenu('cold')">بار سرد 🧊</button>
-    </div>
+  <nav>
+    <button onclick="showMenu('hot')">بار گرم</button>
+    <button onclick="showMenu('cold')">بار سرد</button>
+    <button onclick="showMenu('dessert')">دسر</button>
+  </nav>
 
-    <!-- بخش نوشیدنی‌ها -->
-    <div id="hot" class="menu-section">
-      <h2>بار گرم</h2>
-      <ul>
-        <li>اسپرسو</li>
-        <li>آمریکانو</li>
-        <li>کاپوچینو</li>
-        <li>لاته</li>
-      </ul>
-    </div>
-
-    <div id="cold" class="menu-section">
-      <h2>بار سرد</h2>
-      <ul>
-        <li>آیس لاته</li>
-        <li>آیس موکا</li>
-        <li>فرپچینو</li>
-        <li>شیک شکلات</li>
-      </ul>
+  <div id="hot" class="menu-section">
+    <h2>بار گرم</h2>
+    <div class="menu-items">
+      <div class="item-card">
+        <img src="espresso.jpg" alt="اسپرسو">
+        <h3>اسپرسو</h3>
+        <div class="price">50,000 تومان</div>
+        <p>قهوه خالص، آب داغ</p>
+      </div>
+      <div class="item-card">
+        <img src="cappuccino.jpg" alt="کاپوچینو">
+        <h3>کاپوچینو</h3>
+        <div class="price">70,000 تومان</div>
+        <p>قهوه، شیر بخار داده، فوم شیر</p>
+      </div>
     </div>
   </div>
+
+  <div id="cold" class="menu-section">
+    <h2>بار سرد</h2>
+    <div class="menu-items">
+      <div class="item-card">
+        <img src="ice-latte.jpg" alt="آیس لاته">
+        <h3>آیس لاته</h3>
+        <div class="price">65,000 تومان</div>
+        <p>قهوه، شیر، یخ</p>
+      </div>
+      <div class="item-card">
+        <img src="shake.jpg" alt="شیک شکلات">
+        <h3>شیک شکلات</h3>
+        <div class="price">80,000 تومان</div>
+        <p>شیر، بستنی شکلات، شکلات ذوب‌شده</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="dessert" class="menu-section">
+    <h2>دسر</h2>
+    <div class="menu-items">
+      <div class="item-card">
+        <img src="cheesecake.jpg" alt="چیزکیک">
+        <h3>چیزکیک</h3>
+        <div class="price">90,000 تومان</div>
+        <p>پنیر خامه‌ای، بیسکویت، مربا</p>
+      </div>
+      <div class="item-card">
+        <img src="brownie.jpg" alt="براونی">
+        <h3>براونی</h3>
+        <div class="price">75,000 تومان</div>
+        <p>شکلات، آرد، کره، تخم مرغ</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showMenu(sectionId) {
+      let sections = document.querySelectorAll('.menu-section');
+      sections.forEach(sec => sec.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+    }
+  </script>
 </body>
 </html>
